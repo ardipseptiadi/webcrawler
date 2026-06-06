@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "modern-webcrawler"
+version = "0.1.0"
+description = "Distributed-MVP web crawler architecture with selective JavaScript rendering hooks."
+requires-python = ">=3.10"
+authors = [{ name = "Search Platform Engineering" }]
+dependencies = []
+
+[project.optional-dependencies]
+render = ["playwright>=1.44"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+webcrawler = "crawler.cli:main"
+webcrawler-viewer = "crawler.viewer:main"
+webcrawler-export = "crawler.exporter:main"
+
+[tool.setuptools.packages.find]
+include = ["crawler*"]
